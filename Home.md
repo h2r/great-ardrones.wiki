@@ -13,6 +13,11 @@
     * required sensons: rgbd camera
     * conference/journal: IEEE Transactions on Robotics, 2012 
 
+* PTAM Implementation for AR Drone
+http://vision.in.tum.de/data/software/tum_ardrone
+http://wiki.ros.org/tum_ardrone
+Might allow us to skip the integration of LSD-SLAM with the drone since PTAM is already integrated.
+
 ## Qudrocopters and reinforcement learning
 ...
 
