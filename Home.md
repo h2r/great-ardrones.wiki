@@ -29,7 +29,8 @@
 
 
 * A fully autonomous indoor quadrotor
-    * ***required sensons:*** rgbd camera
+    * ***paper:*** https://db.tt/USWS9h3q
+    * ***required sensons:*** ?
     * ***conference/journal:*** IEEE Transactions on Robotics, 2012 
 
 ***Description:*** ... 
