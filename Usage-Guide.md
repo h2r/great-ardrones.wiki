@@ -14,22 +14,20 @@ rig](https://www.optitrack.com/products/flex-13/) system.
 The  following  sections  describe  our   experience  flying the  Ardrone, capturing the camera stream, and running  SLAM. At the end we document a collection of tips and tricks for the technical issues that we faced.
 
 
-Flying the drone
+Flying the Drone
 ================
 
 ### Ardrone's command line interface ###
 
 The  presented  command  line  interface  provides  access  for the drone's basic  
 functionality: taking off,  landing, and controlling drone's  linear and angular
-velocities. Additionally,  as a proof  of the ability  to use them  together we
-provide an  interface for moving drone  to the given position  in the Optitrack
-coordinate system.
+velocities. Additionally, as proof  of the ability  to use the Optitrack coordinate system and the drone  together we
+provide an  interface for moving drone  to any given position in the rig.
 
-Unfortunately because of the drone's drift  the precision of the final position
-is not high. Additionally, the function is restricted by the requirement of the
-original drone  orientation to  be aligned with  the Optitrack  axes. Optitrack
-provides marker data but vrpn streaming  interface that we use does not support
-its  streaming, so  we  give up  with automatic  alignment.  The drone's  right
+Unfortunately, because of the drone's drift the precision of the final position
+is not high. Additionally, drone's starting orientation must  be aligned with  the Optitrack axes. Optitrack
+provides marker data but the vrpn streaming  interface that we use does not support
+this, so  we  gave up  on automatic  alignment.  The drone's  right
 direction is  its positive y  direction, and  must be aligned  with Optitrack's
 positive  z  direction.  The  drone's  forward  direction  is  its  positive  x
 direction,  and must  be aligned  with  Optitrack's negative  x direction.  The
@@ -39,18 +37,18 @@ positive y direction.
 ### Adding new commands to the CLI ###
 
 To     separate     algorithmic     logic    from     the     [command     line
-interface](http://tinyurl.com/ardronecli)    we    use    intermidiate    class
-[ardronecommands.py](http://tinyurl.com/ardronecommands).      Command     line
-interface automatically parses functions from the intermidiate class and create
+interface](http://tinyurl.com/ardronecli)    we    use  an  intermidiate    class
+[ardronecommands.py](http://tinyurl.com/ardronecommands).      The command     line
+interface automatically parses functions from the intermediate class and creates
 tab completion and help entries.
 
 
-Capturing camera stream and SLAM
+Capturing the Camera Stream and SLAM
 ================================
 
-The  goal of  the  whole project  was  getting  SLAM work  with  the drone.  We
+The  goal of  the project  was  getting  SLAM to work  with  the drone.  We
 tried  two state-of-the-art  approaches [PTAM](http://wiki.ros.org/tum_ardrone)
-and [LSD-SLAM](https://github.com/tum-vision/lsd_slam)  and compare  them using
+and [LSD-SLAM](https://github.com/tum-vision/lsd_slam)  and compared  them using
 ground truth position data from the Optitrack tracking system.
 
 In our experiments both algorithms  showed visually-low quality even for manual
@@ -80,28 +78,25 @@ Tips and Tricks
 ### Where to Run ROS ###
 
 Binary  ROS packages  are  only  available for  the  last  Ubuntu LTS  release.
-One  could run  it  using  native installation,  virtual  box  or [change  root
-environment](http://tinyurl.com/ros-change-root). However,  virtual box  do not
-work  well  with OpenGL  required  for  LSD-SLAM visualization.  Therefore,  we
+One  could run  it  using a  native Ubuntu installation,  virtual  box  or [change  root
+environment](http://tinyurl.com/ros-change-root). However,  virtualbox  does not
+work  well  with OpenGL, which is  required  for  LSD-SLAM visualization.  Therefore,  we
 recommend using either a machine running native Ubuntu OS or a change root.
 
 
 ### Stabilization Issues ###
 
 The Parrot  Drone uses  the video  captured by its  ground pointing  camera for
-stabilization. If  the ground  surface is  reflective or  do not  contain sharp
+stabilization. If  the ground  surface is  reflective or  does not  have a sharp
 multi-frequency  texture, the  drone is  unable to  detect itself  drifting and
-hence is  not stable.  Additionally, flying  the drone next  to walls  or other
+hence is  unstable.  Additionally, flying  the drone next  to walls  or other
 large objects causes turbulence and instability.
 
 
 ### Wifi ###
 
-The benefit  of connecting the  Ar-Drone to an alien  wifi is security  and and
-ability to  connect multiple drones  to the same  wifi and same  equipment over
-that wifi.  Additionally, the  computers communicating with  the drone  over an
-alien wifi  can access the  internet. Below is the  extensive guide how  to get
-your drone connected to an alien wifi,
+The benefit  of connecting the  Ar-Drone to an alien  wifi is security and
+the ability to  connect multiple drones  to the same  equipment over wifi.  Additionally, the  computers communicating with  the drone  over an alien wifi  can access the  internet. Below is an  extensive guide to connecting your drone to an alien wifi,
 
 1.  Change the lines around 801 in ardrone_autonomy/src/ardrone_driver.cpp.
 
@@ -118,15 +113,15 @@ your drone connected to an alien wifi,
     ```
 
 2. Install the compiler matching the drone's system libraries from [here](http://tinyurl.com/sourcery-archive). We used 2012 one.
-3. Run the script ardrone_wpa_supplicant_make.sh from the empty directory.
+3. Run the script ardrone_wpa_supplicant_make.sh from an empty directory.
 4. Copy the results to /usr/sbin onto the drone. If you have the same drone you can try our [binaries](http://tinyurl.com/wpa-ardrone).
-5. Use ardroneconnect.sh for switching the drone to the alien wifi.
+5. Use [ardroneconnect.sh](https://github.com/h2r/great-ardrones/blob/master/scripts/ardroneconnect.sh) to connect the drone to the alien wifi.
 
 
 ### Streaming Optitrack Data ###
 
-Motive is  the software (windows only)  that works with the  Optitrack tracking
-equipment. For publishing  data, we used a vrpn streaming  engine subsection on
+Motive is  the software (windows only)  that works with the  Optitrack
+equipment. For publishing  data, we used the vrpn streaming  engine subsection on
 the streaming pane. Note  that this subsection can go out  of the Motive window
 boundary because the interface is not rubber.
 
@@ -138,10 +133,10 @@ In addition, double check the protecting software on the windows machine.
 
 ### Camera Calibration ###
 
-Most  cameras initially  produce distorted  images because  of the  non perfect
+Most  cameras initially  produce distorted  images because  of imperfect
 lenses. Thus  calibration is important  to get high-quality results  with SLAM.
 Follow the instructions  [here](http://tinyurl.com/opencv-calibration) to get a
-yaml file  with calibration coefficient. Place  the resulting yaml file  to the
+yaml file  with calibration coefficient. Place  the resulting yaml file  in
 ~/.ros/camera_info/ardrone_front.yaml in order  to force ardrone_autonomy to
 use  it  (note  this  do  not  rectify images,  so  you  still  need  to  apply
 rectification, e.g. the one from image_proc ros package).
@@ -159,7 +154,7 @@ Take fx,  fy, cx, and cy  from the projection  matrix section of the  yaml file
 
 ### Use of Aliases ###
 
-All  used packages  are  pretty picky  about running  them  wrong. We  included
+All  used packages  are  need to be run carefully with a myriad of command line arguments. We have included
 several aliases to use all of them  with the drone. We strongly recommend using
-them  or their  modifications  to for  preventing errors  or  at least  getting
+them  or their  modifications  to  prevent errors  or  at least  to get
 reasonable error messages.
