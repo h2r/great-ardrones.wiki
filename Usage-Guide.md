@@ -1,7 +1,22 @@
+Introduction
+============
+
+We got a Parrot AR-Drone 2.0 Elite quadcopter to fly in a motion capture rig while being controlled through a command line interface. We ran PTAM and LSD-SLAM on the video captured by the drone to simultaneously locate it and map its environment. Below are the tools we used, descriptions of the issues we faced, and the solutions we found.
+
+SLAM 
+====
+
+One of our goals was to try [PTAM](http://wiki.ros.org/tum_ardrone) and [LSD-SLAM](https://github.com/tum-vision/lsd_slam) and compare them using ground truth positions from the Optitrack system. We found that at least with the drone's camera both systems frequently lost track of the drone's position. 
+
+Quantitative Comparison 
+?????         ??????   
+
 Description of Command Line Interface to Ar-Drone
 =================================================
 
-The [CLI](https://github.com/h2r/great-ardrones/blob/master/scripts/ardronecli.py) can be used to get the drone to takeoff, land and to set its velocity. In addition to this basic functionality, when we have optitrack data streaming, we can give the drone a goal and have the drone autonomously fly to it. One of the main limitations of the current system is that it requires the drone to be aligned with the optitrack axes. The drone's right is its positive y, and must be aligned with optitrack's positive z. The drone's forward is its positive x direction, and must be placed in line with the optitrack's negative x direction. The drone's upward is its positive z direction, which aligns with optitrack's positive y direction. Optitrack provides orientation data but it was not accurate enough to orient the drone with. 
+The [CLI](https://github.com/h2r/great-ardrones/blob/master/scripts/ardronecli.py) can be used to get the drone to takeoff, land and to set its velocity. In addition to this basic functionality, when we have Optitrack data streaming, we can give the drone a goal and have the drone autonomously fly to it. One of the main limitations of the current system is that it requires the drone to be aligned with the Optitrack axes. The drone's right is its positive y, and must be aligned with Optitrack's positive z. The drone's forward is its positive x direction, and must be placed in line with the Optitrack's negative x direction. The drone's upward is its positive z direction, which aligns with Optitrack's positive y direction. Optitrack provides orientation data but this was not accurate enough to orient the drone with. 
+
+
 
 ### Adding new commands to the CLI ###
 
@@ -9,11 +24,6 @@ The command name and command line arguments are added to [ardronecommands.py](ht
 
 Setup
 =====
-
-Introduction
-------------
-
-We got a Parrot AR-Drone 2.0 Elite quadcopter to fly in a motion capture rig while being controlled by autonomously through a command line interface. We ran LSD-SLAM on the video captured by the drone to simultaneously locate it and map its environment. Below are the tools we used, descriptions of the issues we faced, and the solutions we found.
 
 Packages Required
 -----------------
@@ -29,33 +39,37 @@ Packages Required
 Tips and Tricks
 ---------------
 
-### Wifi ###
 
-The benefit of connecting the Ar-Drone to wifi is that its own wifi is unprotected whereas it can connect to a protect wifi. We can connect multiple drones to the same wifi, and the computers communicating with the drone can also access the internet. Here is how to have your drone connect to wifi,
+### Where to Run ROS ###
 
-1. In ardrone_driver.cpp, comment out the while loop (around line 801) starting with,
+Precompiled packages for ROS only exist for the last Ubuntu LTS release. One could run it through virtual box; however, some of the other packages such as LSD-SLAM will not run trouble free through virtualbox. Therefore, we recommend using either a machine running native Ubuntu OS or [change root environment](http://wiki.ros.org/ROS/Tutorials/InstallingIndigoInChroot).
 
-   *while (-1 == getDroneVersion(".", wifi_ardrone_ip, &ardroneVersion))* 
-
-   Add the following lines in its place,
-
-   *ardroneVersion.majorVersion = 2;*
-   *ardroneVersion.minorVersion = 1;*
-   *ardroneVersion.revision = 163*
-
-2. Install the compiler from [here](http://sourcery.mentor.com/public/gnu_toolchain/arm-none-linux-gnueabi/) that matches the drone's system libraries. 
-3. Run the script great-ardrones/scripts/ardrone_wpa_supplicant_make.sh in its own directory. 
-4. Copy the results to usr/bin onto the drone. We have stored the results for you [here](
-https://www.dropbox.com/sh/56qhxxrf7un0p2o/AACS40XGv4jxsDUIoyPajKqOa?dl=0). You can connect to the drone over telnet. 
 
 ### Stabilization Issues with the Parrot Drone ###
 
 The Parrot Drone uses the video captured by its ground pointing camera. If the ground surface is reflective or untextured, the drone is not able to detect itself drifting and hence is unable to stabilize itself as well.
 Additionally, flying the drone next to walls cause turbulence and instability.
 
-### Where to Run ROS ###
 
-Precompiled packages for ROS only exist for the last Ubuntu LTS release. One could run it through virtual box; however, some of the other packages such as LSD-SLAM will not run trouble free through virtualbox. Therefore, we recommend using either a machine running native Ubuntu OS or [change root environment](http://wiki.ros.org/ROS/Tutorials/InstallingIndigoInChroot).
+### Wifi ###
+
+The benefit of connecting the Ar-Drone to wifi is that its own wifi is unprotected whereas it can connect to a protect wifi. We can connect multiple drones to the same wifi, and the computers communicating with the drone can also access the internet. Here is how to have your drone connect to wifi,
+
+1. In ardrone_driver.cpp, comment out the while loop (around line 801) starting with,
+
+    *while (-1 == getDroneVersion(".", wifi_ardrone_ip, &ardroneVersion))* 
+
+    Add the following lines in its place,
+
+    *ardroneVersion.majorVersion = 2;*
+    *ardroneVersion.minorVersion = 1;*
+    *ardroneVersion.revision = 163*
+
+2. Install the compiler from [here](http://sourcery.mentor.com/public/gnu_toolchain/arm-none-linux-gnueabi/) that matches the drone's system libraries. 
+3. Run the script great-ardrones/scripts/ardrone_wpa_supplicant_make.sh in its own directory. 
+4. Copy the results to usr/bin onto the drone. We have stored the results for you [here](
+https://www.dropbox.com/sh/56qhxxrf7un0p2o/AACS40XGv4jxsDUIoyPajKqOa?dl=0). You can connect to the drone over telnet. 
+
 
 ### Streaming Optitrack Data ###
 
@@ -67,10 +81,11 @@ vrpn_client_ros is used to receive this position data stream on the machine runn
 To debug connection issues, try to use vrpn's CLI tools, such as vrpn_print_devices <track_name>@<vrpn_server>, to verify that a connection to the Tracker object of interest can be established. If you still have connections issues you can try disabling any antivirus software on the machine streaming the vrpn data.
 
 
-### Use of Aliases ###
-
-We have included several aliases in the scripts folder of the repository. Using these to startup all the tools used helps to both prevent and catch all the various problems that could be caused by not running them appropriately. 
 
 ### Camera Calibration for LSD-SLAM ###
 
 To use LSD-SLAM you need to first calibrate your camera. [Here](http://wiki.ros.org/camera_calibration/Tutorials/MonocularCalibration) is how you do so using ROS. Follow the instructions in the tutorial to convert the result into a yaml file. Place the resulting yaml file in *~/.ros/camera_info/ardrone_front.yaml*. Then follow the instructions under *Calibration File for OpenCV camera model* in the LSD-SLAM [tutorial](https://github.com/tum-vision/lsd_slam). In following this, you may wonder what the *fx fy cx cy* are. These are just the coefficients in the projection matrix displayed [here](http://docs.opencv.org/2.4/doc/tutorials/calib3d/camera_calibration/camera_calibration.html), and can be gotten from the last line of the yaml file we created earlier. 
+
+### Use of Aliases ###
+
+We have included several aliases in the scripts folder of the repository. Using these to startup all the tools used helps to both prevent and catch all the various problems that could be caused by not running them appropriately. 
