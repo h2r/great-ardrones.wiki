@@ -1,3 +1,11 @@
+Table of contents
+================
+* [Introduction](#introduction)
+  * [Flying the drone](#flying-the-drone)
+  * [Capturing camera stream and SLAM](#capturing-the-camera-stream-and-slam)
+  * [Setup the system](#setup-the-system)
+
+
 Introduction
 ============
 
@@ -57,8 +65,8 @@ stop working.
 
 ... Numbers ...
 
-Setup
-=====
+Setup the system
+================
 
 Packages Required
 -----------------
