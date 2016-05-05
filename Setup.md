@@ -21,7 +21,7 @@ Wifi
 
 The benefit of connecting the Ar-Drone to wifi is that its own wifi is unprotected whereas it can connect to a protect wifi. We can connect multiple drones to the same wifi, and the computers communicating with the drone can also access the internet. Here is how to have your drone connect to wifi,
 
-1. Install the compiler from this [link](http://sourcery.mentor.com/public/gnu_toolchain/arm-none-linux-gnueabi/) that matches the drone's system libraries. 
+1. Install the compiler from [here](http://sourcery.mentor.com/public/gnu_toolchain/arm-none-linux-gnueabi/) that matches the drone's system libraries. 
 2. Run the script great-ardrones/scripts/ardrone_wpa_supplicant_make.sh in its own directory. 
 3. Copy the results to usr/bin onto the drone. We have stored the results for you [here](
 https://www.dropbox.com/sh/56qhxxrf7un0p2o/AACS40XGv4jxsDUIoyPajKqOa?dl=0). You can connect to the drone over telnet. 
