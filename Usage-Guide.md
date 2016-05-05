@@ -4,7 +4,7 @@ Introduction
 This    report   describes    our    set-up   for    running   and    comparing
 Simultaneous   Localization    and   Mapping   (SLAM)   techniques    for   the
 Unmanned   Aerial  Devices   (UAV),   namely  we   used   a  [Parrot   AR-Drone
-2.0   Elite    quadcopter](http://www.parrot.com/usa/products/ardrone-2/).   We
+2.0   Elite    quadcopter](http://www.parrot.com/usa/products/ardrone-2/)   and
 tried   two   recently   proposed   SLAM  methods:   [Parallel   Tracking   and
 Mapping](http://wiki.ros.org/tum_ardrone)  and  [Large-scale  Direct  Monocular
 SLAM](https://github.com/tum-vision/lsd_slam).  In  addition, for  the  quality
@@ -15,34 +15,50 @@ The  following  sections  describe  our   experience  moving  Ardrone  and  our
 experience capturing the camera stream and running  SLAM over it. At the end we
 collected tips and tricks for all technical issues that we faced up.
 
-![alt text][drone]
+> ![alt text][drone]
 
-[drone]: https://github.com/h2r/great-ardrones/blob/master/markdown/motionCaptureRig.jpg "Drone and Textured Floor Pattern"
+> [drone]: https://github.com/h2r/great-ardrones/blob/master/markdown/motionCaptureRig.jpg "Drone and Textured Floor Pattern"
 
-![alt text][workspace]
+> ![alt text][workspace]
 
-[workspace]: https://github.com/h2r/great-ardrones/blob/master/markdown/workspace.jpg "Workspace"
+> [workspace]: https://github.com/h2r/great-ardrones/blob/master/markdown/workspace.jpg "Workspace"
 
-SLAM 
-====
 
-One of our goals was to try [PTAM](http://wiki.ros.org/tum_ardrone) and [LSD-SLAM](https://github.com/tum-vision/lsd_slam) and compare them using ground truth positions from the Optitrack system. We found that at least with the drone's camera both systems frequently lost track of the drone's position. 
-
-Quantitative Comparison 
-?????         ??????   
 
 Flying the drone
 ================
 
 ### Description of Command Line Interface to Ar-Drone ###
 
-The [CLI](https://github.com/h2r/great-ardrones/blob/master/scripts/ardronecli.py) can be used to get the drone to takeoff, land and to set its velocity. In addition to this basic functionality, when we have Optitrack data streaming, we can give the drone a goal and have the drone autonomously fly to it. One of the main limitations of the current system is that it requires the drone to be aligned with the Optitrack axes. The drone's right is its positive y, and must be aligned with Optitrack's positive z. The drone's forward is its positive x direction, and must be placed in line with the Optitrack's negative x direction. The drone's upward is its positive z direction, which aligns with Optitrack's positive y direction. Optitrack provides orientation data but this was not accurate enough to orient the drone with. 
-
-
+The [CLI](http://tinyurl.com/ardronecli)
+can be  used to  get the drone  to takeoff,  land and to  set its  velocity. In
+addition to this basic functionality, when we have Optitrack data streaming, we
+can give the drone a goal and have the drone autonomously fly to it. One of the
+main limitations  of the  current system is  that it requires  the drone  to be
+aligned with the Optitrack axes. The drone's  right is its positive y, and must
+be aligned with  Optitrack's positive z. The drone's forward  is its positive x
+direction,  and  must  be  placed  in line  with  the  Optitrack's  negative  x
+direction. The  drone's upward is its  positive z direction, which  aligns with
+Optitrack's positive y direction. Optitrack  provides orientation data but this
+was not accurate enough to orient the drone with.
 
 ### Adding new commands to the CLI ###
 
-The command name and command line arguments are added to [ardronecommands.py](https://github.com/h2r/great-ardrones/blob/master/scripts/ardronecommands.py). The function calls a function that must be defined in [ardrone.py](https://github.com/h2r/great-ardrones/blob/master/scripts/ardrone.py) where the desired logic resides.
+To     separate     algorithmic     logic    from     the     [command     line
+interface](http://tinyurl.com/ardronecli)    we    use    intermidiate    class
+[ardronecommands.py](http://tinyurl.com/ardronecommands).      Command     line
+interface automatically parses functions from the intermidiate class and create
+tab completion and help entries.
+
+
+Capturing camera stream and SLAM
+================================
+
+One of our goals was to try [PTAM](http://wiki.ros.org/tum_ardrone) and [LSD-SLAM](https://github.com/tum-vision/lsd_slam) and compare them using ground truth positions from the Optitrack system. We found that at least with the drone's camera both systems frequently lost track of the drone's position.
+
+Quantitative Comparison
+?????         ??????
+
 
 Setup
 =====
