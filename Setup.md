@@ -27,13 +27,11 @@ The benefit of connecting the Ar-Drone to wifi is that its own wifi is unprotect
 https://www.dropbox.com/sh/56qhxxrf7un0p2o/AACS40XGv4jxsDUIoyPajKqOa?dl=0). You can connect to the drone over telnet. 
 
 ### Stabilization Issues with the Parrot Drone ###
-#------------------------------------------
 
 The Parrot Drone uses the video captured by its ground pointing camera. If the ground surface is reflective or untextured, the drone is not able to detect itself drifting and hence is unable to stabilize itself as well.
 Additionally, flying the drone next to walls cause turbulence and instability.
 
 ### Where to Run ROS ###
-#----------------
 
 Precompiled packages for ROS only exist for the last Ubuntu LTS release. One could run it through virtual box; however, some of the other packages such as LSD-SLAM will not run trouble free through virtualbox. Therefore, we recommend using either a machine running native Ubuntu OS or [change root environment](http://wiki.ros.org/ROS/Tutorials/InstallingIndigoInChroot).
 
