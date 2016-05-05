@@ -42,7 +42,7 @@ Packages Required
 4. [vrpn_client_ros](http://wiki.ros.org/vrpn_client_ros) ROS client nodes for the VRPN library, compatible with VICON, OptiTrack, and other hardware interfaces.
 5. [ardronecli](https://github.com/h2r/great-ardrones/blob/master/scripts/ardronecli.py) Our own CLI controller
 6. [LSD-SLAM](https://github.com/tum-vision/lsd_slam)
-
+7. [PTAM](http://wiki.ros.org/tum_ardrone)
 
 Tips and Tricks
 ---------------
