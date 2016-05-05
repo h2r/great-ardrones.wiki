@@ -2,12 +2,12 @@ Setup
 =====
 
 Introduction
-============
+------------
 
 We got a Parrot AR-Drone 2.0 Elite quadcopter to fly in a motion capture rig while being controlled by autonomously through a command line interface. We ran LSD-SLAM on the video captured by the drone to simultaneously locate it and map its environment. Below are the tools we used, descriptions of the issues we faced, and the solutions we found.
 
 Packages Required
-=================
+-----------------
 
 1. [Robot Operating System](http://wiki.ros.org/indigo/Installation/Ubuntu)
 2. [Ardrone Autonomy](http://ardrone-autonomy.readthedocs.io/en/latest/installation.html) ROS driver for Parrot AR-Drone 1.0 & 2.0 quadrocopter.
@@ -17,7 +17,7 @@ Packages Required
 
 
 Tips and Tricks
-===============
+---------------
 
 ### Wifi ###
 
