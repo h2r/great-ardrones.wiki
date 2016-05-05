@@ -15,14 +15,6 @@ The  following  sections  describe  our   experience  moving  Ardrone  and  our
 experience capturing the camera stream and running  SLAM over it. At the end we
 collected tips and tricks for all technical issues that we faced up.
 
-> ![alt text][drone]
-
-> [drone]: https://github.com/h2r/great-ardrones/blob/master/markdown/motionCaptureRig.jpg "Drone and Textured Floor Pattern"
-
-> ![alt text][workspace]
-
-> [workspace]: https://github.com/h2r/great-ardrones/blob/master/markdown/workspace.jpg "Workspace"
-
 
 Flying the drone
 ================
@@ -58,14 +50,16 @@ tab completion and help entries.
 Capturing camera stream and SLAM
 ================================
 
-One of our goals was to try [PTAM](http://wiki.ros.org/tum_ardrone) and
-[LSD-SLAM](https://github.com/tum-vision/lsd_slam)   and  compare   them  using
-ground truth positions  from the Optitrack system. We found  that at least with
-the drone's camera both systems frequently lost track of the drone's position.
+The  goal of  the  whole project  was  getting  SLAM work  with  the drone.  We
+tried  two state-of-the-art  approaches [PTAM](http://wiki.ros.org/tum_ardrone)
+and [LSD-SLAM](https://github.com/tum-vision/lsd_slam)  and compare  them using
+ground truth position data from the Optitrack tracking system.
 
-Quantitative Comparison
-?????         ??????
+In our experiments both algorithms  showed visually-low quality even for manual
+slow circle  motion. Additionally,  both approaches  frequently lose  track and
+stop working.
 
+... Numbers ...
 
 Setup
 =====
@@ -74,132 +68,100 @@ Packages Required
 -----------------
 
 1. [Robot Operating System](http://wiki.ros.org/indigo/Installation/Ubuntu)
-2. [Ardrone Autonomy](http://ardrone-autonomy.readthedocs.io/en/latest/installation.html)
-   ROS driver for Parrot AR-Drone 1.0 & 2.0 quadrocopter.
+2. [Ardrone Autonomy](http://tinyurl.com/ardrone-autonomy) ROS driver for Parrot AR-Drone 1.0 & 2.0 quadrocopter.
 3. [Drone Teleop](https://github.com/odestcj/tutorial_rosbridge_ardrone) CLI to control drone.
 4. [vrpn_client_ros](http://wiki.ros.org/vrpn_client_ros) ROS client nodes for the
    VRPN library, compatible with VICON, OptiTrack, and other hardware interfaces.
-5. [ardronecli](https://github.com/h2r/great-ardrones/blob/master/scripts/ardronecli.py) Our own CLI controller
-6. [LSD-SLAM](https://github.com/tum-vision/lsd_slam)
-7. [PTAM](http://wiki.ros.org/tum_ardrone)
+6. [PTAM](http://wiki.ros.org/tum_ardrone)
+7. [LSD-SLAM](https://github.com/tum-vision/lsd_slam)
+
 
 Tips and Tricks
 ---------------
 
-
-
 ### Where to Run ROS ###
 
-Precompiled packages  for ROS only exist  for the last Ubuntu  LTS release. One
-could run  it through  virtual box;  however, some of  the other  packages such
-as  LSD-SLAM  will not  run  trouble  free  through virtualbox.  Therefore,  we
-recommend  using either  a machine  running native  Ubuntu OS  or [change  root
-environment](http://wiki.ros.org/ROS/Tutorials/InstallingIndigoInChroot).
+Binary  ROS packages  are  only  available for  the  last  Ubuntu LTS  release.
+One  could run  it  using  native installation,  virtual  box  or [change  root
+environment](http://tinyurl.com/ros-change-root). However,  virtual box  do not
+work  well  with OpenGL  required  for  LSD-SLAM visualization.  Therefore,  we
+recommend using either a machine running native Ubuntu OS or a change root.
 
 
-### Stabilization Issues with the Parrot Drone ###
+### Stabilization Issues ###
 
-The Parrot Drone uses the video captured  by its ground pointing camera. If the
-ground surface  is reflective or  untextured, the drone  is not able  to detect
-itself drifting and hence is unable  to stabilize itself as well. Additionally,
-flying the drone next to walls cause turbulence and instability.
+The Parrot  Drone uses  the video  captured by its  ground pointing  camera for
+stabilization. If  the ground  surface is  reflective or  do not  contain sharp
+multi-frequency  texture, the  drone is  unable to  detect itself  drifting and
+hence is  not stable.  Additionally, flying  the drone next  to walls  or other
+large objects causes turbulence and instability.
 
 
 ### Wifi ###
 
-The  benefit of  connecting  the Ar-Drone  to  wifi  is that  its  own wifi  is
-unprotected whereas it  can connect to a protect wifi.  We can connect multiple
-drones to  the same wifi,  and the computers  communicating with the  drone can
-also access the internet. Here is how to have your drone connect to wifi,
+The benefit  of connecting the  Ar-Drone to an alien  wifi is security  and and
+ability to  connect multiple drones  to the same  wifi and same  equipment over
+that wifi.  Additionally, the  computers communicating with  the drone  over an
+alien wifi  can access the  internet. Below is the  extensive guide how  to get
+your drone connected to an alien wifi,
 
-1. In ardrone_driver.cpp, comment out the while loop (around line 801) starting with,
+1.  Change the lines around 801 in ardrone_autonomy/src/ardrone_driver.cpp.
 
-    *while (-1 == getDroneVersion(".", wifi_ardrone_ip, &ardroneVersion))*
+    ```c++
+    ardroneVersion.majorVersion = 2;
+    ardroneVersion.minorVersion = 1;
+    ardroneVersion.revision = 163;
 
-    Add the following lines in its place,
+    /* while (-1 == getDroneVersion(".", wifi_ardrone_ip, &ardroneVersion)) */
+    /* { */
+    /*   printf("Getting AR.Drone version ...\n"); */
+    /*   vp_os_delay(250); */
+    /* } */
+    ```
 
-    *ardroneVersion.majorVersion = 2;*
-    *ardroneVersion.minorVersion = 1;*
-    *ardroneVersion.revision = 163*
-
-2. Install the compiler from [here](http://sourcery.mentor.com/public/gnu_toolchain/arm-none-linux-gnueabi/)
-   that matches the drone's system libraries.
-3. Run the script great-ardrones/scripts/ardrone_wpa_supplicant_make.sh in its own directory.
-4. Copy the results to usr/bin onto the drone. We have stored the results for you
-    [here](https://github.com/h2r/great-ardrones/tree/master/wifiExecutables). You can connect to the drone over telnet.
-
-### Where to Run ROS ###
-
-Precompiled packages  for ROS only exist  for the last Ubuntu  LTS release. One
-could run  it through  virtual box;  however, some of  the other  packages such
-as  LSD-SLAM  will not  run  trouble  free  through virtualbox.  Therefore,  we
-recommend  using either  a machine  running native  Ubuntu OS  or [change  root
-environment](http://wiki.ros.org/ROS/Tutorials/InstallingIndigoInChroot).
-
-
-### Stabilization Issues with the Parrot Drone ###
-
-The Parrot Drone uses the video captured  by its ground pointing camera. If the
-ground surface  is reflective or  untextured, the drone  is not able  to detect
-itself drifting and hence is unable  to stabilize itself as well. Additionally,
-flying the drone next to walls cause turbulence and instability.
-
-
-### Wifi ###
-
-The  benefit of  connecting  the Ar-Drone  to  wifi  is that  its  own wifi  is
-unprotected whereas it  can connect to a protect wifi.  We can connect multiple
-drones to  the same wifi,  and the computers  communicating with the  drone can
-also access the internet. Here is how to have your drone connect to wifi,
-
-1. In ardrone_driver.cpp, comment out the while loop (around line 801) starting with,
-
-    *while (-1 == getDroneVersion(".", wifi_ardrone_ip, &ardroneVersion))*
-
-    Add the following lines in its place,
-
-    *ardroneVersion.majorVersion = 2;*
-    *ardroneVersion.minorVersion = 1;*
-    *ardroneVersion.revision = 163*
-
-2. Install the compiler from [here](http://sourcery.mentor.com/public/gnu_toolchain/arm-none-linux-gnueabi/)
-   that matches the drone's system libraries.
-3. Run the script great-ardrones/scripts/ardrone_wpa_supplicant_make.sh in its own directory.
-4. Copy the results to usr/bin onto the drone. We have stored the results for you
-    [here](https://github.com/h2r/great-ardrones/tree/master/wifiExecutables). You can connect to the drone over telnet.
+2. Install the compiler matching the drone's system libraries from [here](http://tinyurl.com/sourcery-archive). We used 2012 one.
+3. Run the script ardrone_wpa_supplicant_make.sh from the empty directory.
+4. Copy the results to /usr/sbin onto the drone. If you have the same drone you can try our [binaries](http://tinyurl.com/wpa-ardrone).
+5. Use ardroneconnect.sh for switching the drone to the alien wifi.
 
 
 ### Streaming Optitrack Data ###
 
-Motive is the  software that works with  the Optitrack system. It  only runs on
-Windows. Motive has  a streaming pane with a vrpn  streaming engine subsection.
-This subsection  can go  out of the  Motive window boundary  because it  is not
-rubber. This is used to stream position data.
+Motive is  the software (windows only)  that works with the  Optitrack tracking
+equipment. For publishing  data, we used a vrpn streaming  engine subsection on
+the streaming pane. Note  that this subsection can go out  of the Motive window
+boundary because the interface is not rubber.
 
 ### Connection Issues with vrpn_client_ros ###
 
-vrpn_client_ros is used to receive this position data stream on the machine running ROS.
-To debug connection issues, try to use vrpn's CLI tools, such as vrpn_print_devices
-<track_name>@<vrpn_server>, to verify that a connection to the Tracker object of
-interest can be established. If you still have connections issues you can try
-disabling any antivirus software on the machine streaming the vrpn data.
+On the client side we used vrpn_client_ros ROS package. If for some reasons you
+do not  receive data try to  run vrpn_print_devices <track_name>@<vrpn_server>.
+In addition, double check the protecting software on the windows machine.
 
+### Camera Calibration ###
 
+Most  cameras initially  produce distorted  images because  of the  non perfect
+lenses. Thus  calibration is important  to get high-quality results  with SLAM.
+Follow the instructions  [here](http://tinyurl.com/opencv-calibration) to get a
+yaml file  with calibration coefficient. Place  the resulting yaml file  to the
+~/.ros/camera_info/ardrone_front.yaml in order  to force ardrone_autonomy to
+use  it  (note  this  do  not  rectify images,  so  you  still  need  to  apply
+rectification, e.g. the one from image_proc ros package).
 
-### Camera Calibration for LSD-SLAM ###
+Specifically, in the case of LSD SLAM you will need to pass additional calibration
+file with _calib:=<filename> option. The file should have the following structure:
 
-To use LSD-SLAM you need to first calibrate your camera.
-[Here](http://wiki.ros.org/camera_calibration/Tutorials/MonocularCalibration)
-is how you do so using ROS. Follow the instructions in the tutorial to convert
- the result into a yaml file. Place the resulting yaml file in *~/.ros/camera_info/ardrone_front.yaml*.
- Then follow the instructions under *Calibration File for OpenCV camera model*
- in the LSD-SLAM [tutorial](https://github.com/tum-vision/lsd_slam). In following this,
- you may wonder what the *fx fy cx cy* are. These are just the coefficients in
- the projection matrix displayed [here](http://tinyurl.com/ocv-calibration), and
-  can be gotten from the last line of the yaml file we created earlier.
+  fx/width fy/height cx/width cy/height 0
+  width height
+  crop
+  width_multiple_16 height_multiple_16
+
+Take fx,  fy, cx, and cy  from the projection  matrix section of the  yaml file
+(1st, 6th, 4th, and 7th elements correspondingly).
 
 ### Use of Aliases ###
 
-We have included several aliases in the scripts folder of the repository. Using
- these to startup  all the tools used  helps to both prevent and  catch all the
-various problems that could be caused by not running them appropriately.
+All  used packages  are  pretty picky  about running  them  wrong. We  included
+several aliases to use all of them  with the drone. We strongly recommend using
+them  or their  modifications  to for  preventing errors  or  at least  getting
+reasonable error messages.
