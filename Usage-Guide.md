@@ -1,7 +1,19 @@
 Introduction
 ============
 
-We got a Parrot AR-Drone 2.0 Elite quadcopter to fly in a motion capture rig while being controlled through a command line interface. We ran PTAM and LSD-SLAM on the video captured by the drone to simultaneously locate it and map its environment. Below are the tools we used, descriptions of the issues we faced, and the solutions we found.
+    This   report   describes   our    set-up   for   running   and   comparing
+Simultaneous   Localization    and   Mapping   (SLAM)   techniques    for   the
+Unmanned   Aerial  Devices   (UAV),   namely  we   used   a  [Parrot   AR-Drone
+2.0   Elite    quadcopter](http://www.parrot.com/usa/products/ardrone-2/).   We
+tried   two   recently   proposed   SLAM  methods:   [Parallel   Tracking   and
+Mapping](http://wiki.ros.org/tum_ardrone)  and  [Large-scale  Direct  Monocular
+SLAM](https://github.com/tum-vision/lsd_slam).  In  addition, for  the  quality
+comparison   part,  we   set  up   an   [Optitrack  Flex   13  motion   capture
+rig](https://www.optitrack.com/products/flex-13/) system.
+    The  following sections  describe  our experience  moving  Ardrone and  our
+experience capturing the camera stream and running  SLAM over it. At the end we
+collected tips and tricks for all technical issues that we faced up.
+
 
 ![alt text][drone]
 
@@ -19,8 +31,10 @@ One of our goals was to try [PTAM](http://wiki.ros.org/tum_ardrone) and [LSD-SLA
 Quantitative Comparison 
 ?????         ??????   
 
-Description of Command Line Interface to Ar-Drone
-=================================================
+Flying the drone
+================
+
+### Description of Command Line Interface to Ar-Drone ###
 
 The [CLI](https://github.com/h2r/great-ardrones/blob/master/scripts/ardronecli.py) can be used to get the drone to takeoff, land and to set its velocity. In addition to this basic functionality, when we have Optitrack data streaming, we can give the drone a goal and have the drone autonomously fly to it. One of the main limitations of the current system is that it requires the drone to be aligned with the Optitrack axes. The drone's right is its positive y, and must be aligned with Optitrack's positive z. The drone's forward is its positive x direction, and must be placed in line with the Optitrack's negative x direction. The drone's upward is its positive z direction, which aligns with Optitrack's positive y direction. Optitrack provides orientation data but this was not accurate enough to orient the drone with. 
 
