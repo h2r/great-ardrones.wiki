@@ -113,9 +113,9 @@ The benefit of connecting the Ar-Drone to wifi is that its own wifi is unprotect
 
 Motive is the software that works with the Optitrack system. It only runs on Windows. Motive has a streaming pane with a vrpn streaming engine subsection. This subsection can go out of the Motive window boundary because it is not rubber. This is used to stream position data.
 
-> ![alt text][Motive Optitrack]
+![alt text][Motive Optitrack]
 
-> [Optitrack]: https://github.com/h2r/great-ardrones/blob/master/markdown/motive.jpg "Motive Optitrack"
+[Optitrack]: https://github.com/h2r/great-ardrones/blob/master/markdown/motive.jpg "Motive Optitrack"
 
 ### Connection Issues with vrpn_client_ros ###
 
