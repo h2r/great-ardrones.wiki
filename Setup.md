@@ -21,7 +21,7 @@ Tips and Tricks
 
 The benefit of connecting the Ar-Drone to wifi is that its own wifi is unprotected whereas it can connect to a protect wifi. We can connect multiple drones to the same wifi, and the computers communicating with the drone can also access the internet. Here is how to have your drone connect to wifi,
 
-1. In ardrone_driver.cpp, comment out the while loop (around line 801) starting with 
+1. In ardrone_driver.cpp, comment out the while loop (around line 801) starting with,
 
 *while (-1 == getDroneVersion(".", wifi_ardrone_ip, &ardroneVersion))* 
 
