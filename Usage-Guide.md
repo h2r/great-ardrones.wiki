@@ -1,19 +1,17 @@
 Introduction
 ============
 
-This    report   describes    our    set-up   for    running   and    comparing
-Simultaneous   Localization    and   Mapping   (SLAM)   techniques    for   the
-Unmanned   Aerial  Devices   (UAV),   namely  we   used   a  [Parrot   AR-Drone
+This    report   describes    our    setup   for    running   and    comparing
+Simultaneous   Localization    and   Mapping   (SLAM)   techniques    for   an
+Unmanned   Aerial  Vehicle   (UAV),   the  [Parrot   AR-Drone
 2.0   Elite    quadcopter](http://www.parrot.com/usa/products/ardrone-2/)   and
 tried   two   recently   proposed   SLAM  methods:   [Parallel   Tracking   and
 Mapping](http://wiki.ros.org/tum_ardrone)  and  [Large-scale  Direct  Monocular
-SLAM](https://github.com/tum-vision/lsd_slam).  In  addition, for  the  quality
-comparison   part,  we   set  up   an   [Optitrack  Flex   13  motion   capture
+SLAM](https://github.com/tum-vision/lsd_slam).  In  addition, for  quality
+comparison,  we   set  up   an   [Optitrack  Flex   13  motion   capture
 rig](https://www.optitrack.com/products/flex-13/) system.
 
-The  following  sections  describe  our   experience  moving  Ardrone  and  our
-experience capturing the camera stream and running  SLAM over it. At the end we
-collected tips and tricks for all technical issues that we faced up.
+The  following  sections  describe  our   experience  flying the  Ardrone, capturing the camera stream, and running  SLAM. At the end we document a collection of tips and tricks for the technical issues that we faced.
 
 
 Flying the drone
@@ -21,8 +19,8 @@ Flying the drone
 
 ### Ardrone's command line interface ###
 
-The  presented  command  line  interface  provides  access  for  basic  drone's
-functionality: taking off,  landing and controlling drone's  linear and angular
+The  presented  command  line  interface  provides  access  for the drone's basic  
+functionality: taking off,  landing, and controlling drone's  linear and angular
 velocities. Additionally,  as a proof  of the ability  to use them  together we
 provide an  interface for moving drone  to the given position  in the Optitrack
 coordinate system.
