@@ -1,7 +1,7 @@
 Introduction
 ============
 
-    This   report   describes   our    set-up   for   running   and   comparing
+This    report   describes    our    set-up   for    running   and    comparing
 Simultaneous   Localization    and   Mapping   (SLAM)   techniques    for   the
 Unmanned   Aerial  Devices   (UAV),   namely  we   used   a  [Parrot   AR-Drone
 2.0   Elite    quadcopter](http://www.parrot.com/usa/products/ardrone-2/).   We
@@ -10,10 +10,10 @@ Mapping](http://wiki.ros.org/tum_ardrone)  and  [Large-scale  Direct  Monocular
 SLAM](https://github.com/tum-vision/lsd_slam).  In  addition, for  the  quality
 comparison   part,  we   set  up   an   [Optitrack  Flex   13  motion   capture
 rig](https://www.optitrack.com/products/flex-13/) system.
-    The  following sections  describe  our experience  moving  Ardrone and  our
+
+The  following  sections  describe  our   experience  moving  Ardrone  and  our
 experience capturing the camera stream and running  SLAM over it. At the end we
 collected tips and tricks for all technical issues that we faced up.
-
 
 ![alt text][drone]
 
