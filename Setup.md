@@ -10,7 +10,7 @@ Packages Required
 2. [Ardrone Autonomy](http://ardrone-autonomy.readthedocs.io/en/latest/installation.html) ROS driver for Parrot AR-Drone 1.0 & 2.0 quadrocopter.
 3. [Drone Teleop](https://github.com/odestcj/tutorial_rosbridge_ardrone) CLI to control drone.
 4. [vrpn_client_ros](http://wiki.ros.org/vrpn_client_ros) ROS client nodes for the VRPN library, compatible with VICON, OptiTrack, and other hardware interfaces.
-5. Our own CLI controller
+5. [ardronecli](https://github.com/h2r/great-ardrones/blob/master/scripts/ardronecli.py) Our own CLI controller
 
 
 Tips and Tricks
