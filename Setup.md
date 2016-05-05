@@ -1,7 +1,7 @@
 Introduction
 ============
 
-We got a Parrot AR-Drone 2.0 quadcopter to fly in a motion capture rig while being controlled by autonomously through a command line interface. We ran LSD-SLAM on the video captured by the drone to simultaneously locate it and map its environment. Below are the tools we used, descriptions of the issues we faced, and the solutions we found.
+We got a Parrot AR-Drone 2.0 Elite quadcopter to fly in a motion capture rig while being controlled by autonomously through a command line interface. We ran LSD-SLAM on the video captured by the drone to simultaneously locate it and map its environment. Below are the tools we used, descriptions of the issues we faced, and the solutions we found.
 
 Packages Required
 =================
@@ -21,9 +21,14 @@ Tips and Tricks
 
 The benefit of connecting the Ar-Drone to wifi is that its own wifi is unprotected whereas it can connect to a protect wifi. We can connect multiple drones to the same wifi, and the computers communicating with the drone can also access the internet. Here is how to have your drone connect to wifi,
 
-1. Install the compiler from [here](http://sourcery.mentor.com/public/gnu_toolchain/arm-none-linux-gnueabi/) that matches the drone's system libraries. 
-2. Run the script great-ardrones/scripts/ardrone_wpa_supplicant_make.sh in its own directory. 
-3. Copy the results to usr/bin onto the drone. We have stored the results for you [here](
+1. In ardrone_driver.cpp, comment out the while loop starting with *while (-1 == getDroneVersion(".", wifi_ardrone_ip, &ardroneVersion))*. Add the following lines in its place,
+*ardroneVersion.majorVersion = 2;*
+*ardroneVersion.minorVersion = 1;*
+*ardroneVersion.revision = 163*
+
+2. Install the compiler from [here](http://sourcery.mentor.com/public/gnu_toolchain/arm-none-linux-gnueabi/) that matches the drone's system libraries. 
+3. Run the script great-ardrones/scripts/ardrone_wpa_supplicant_make.sh in its own directory. 
+4. Copy the results to usr/bin onto the drone. We have stored the results for you [here](
 https://www.dropbox.com/sh/56qhxxrf7un0p2o/AACS40XGv4jxsDUIoyPajKqOa?dl=0). You can connect to the drone over telnet. 
 
 ### Stabilization Issues with the Parrot Drone ###
