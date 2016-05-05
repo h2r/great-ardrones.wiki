@@ -24,6 +24,7 @@ The benefit of connecting the Ar-Drone to wifi is that its own wifi is unprotect
 1. In ardrone_driver.cpp, comment out the while loop (around line 801) starting with 
 
 *while (-1 == getDroneVersion(".", wifi_ardrone_ip, &ardroneVersion))* 
+
 Add the following lines in its place,
 
 *ardroneVersion.majorVersion = 2;*
