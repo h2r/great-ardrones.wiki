@@ -1,3 +1,6 @@
+Setup
+=====
+
 Introduction
 ============
 
@@ -45,8 +48,8 @@ Additionally, flying the drone next to walls cause turbulence and instability.
 
 Precompiled packages for ROS only exist for the last Ubuntu LTS release. One could run it through virtual box; however, some of the other packages such as LSD-SLAM will not run trouble free through virtualbox. Therefore, we recommend using either a machine running native Ubuntu OS or [change root environment](http://wiki.ros.org/ROS/Tutorials/InstallingIndigoInChroot).
 
-### Streaming Optitrak Data ###
-Motive is the software that works with the Optitrak system. It only runs on Windows. Motive has a streaming pane with a vrpn streaming engine subsection. This subsection can go out of the Motive window boundary because it is not rubber. This is used to stream position data.
+### Streaming Optitrack Data ###
+Motive is the software that works with the Optitrack system. It only runs on Windows. Motive has a streaming pane with a vrpn streaming engine subsection. This subsection can go out of the Motive window boundary because it is not rubber. This is used to stream position data.
 
 ### Connection Issues with vrpn_client_ros ###
 vrpn_client_ros is used to receive this position data stream on the machine running ROS.
