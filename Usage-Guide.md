@@ -1,5 +1,5 @@
 Description of Command Line Interface to Ar-Drone
-=======================================================
+=================================================
 
 The [CLI](https://github.com/h2r/great-ardrones/blob/master/scripts/ardronecli.py) can be used to get the drone to takeoff, land and to set its velocity. In addition to this basic functionality, when we have optitrack data streaming, we can give the drone a goal and have the drone autonomously fly to it. One of the main limitations of the current system is that it requires the drone to be aligned with the optitrack axes. The drone's right is its positive y, and must be aligned with optitrack's positive z. The drone's forward is its positive x direction, and must be placed in line with the optitrack's negative x direction. The drone's upward is its positive z direction, which aligns with optitrack's positive y direction. Optitrack provides orientation data but it was not accurate enough to orient the drone with. 
 
@@ -35,13 +35,13 @@ The benefit of connecting the Ar-Drone to wifi is that its own wifi is unprotect
 
 1. In ardrone_driver.cpp, comment out the while loop (around line 801) starting with,
 
-*while (-1 == getDroneVersion(".", wifi_ardrone_ip, &ardroneVersion))* 
+   *while (-1 == getDroneVersion(".", wifi_ardrone_ip, &ardroneVersion))* 
 
-Add the following lines in its place,
+   Add the following lines in its place,
 
-*ardroneVersion.majorVersion = 2;*
-*ardroneVersion.minorVersion = 1;*
-*ardroneVersion.revision = 163*
+   *ardroneVersion.majorVersion = 2;*
+   *ardroneVersion.minorVersion = 1;*
+   *ardroneVersion.revision = 163*
 
 2. Install the compiler from [here](http://sourcery.mentor.com/public/gnu_toolchain/arm-none-linux-gnueabi/) that matches the drone's system libraries. 
 3. Run the script great-ardrones/scripts/ardrone_wpa_supplicant_make.sh in its own directory. 
@@ -71,6 +71,6 @@ To debug connection issues, try to use vrpn's CLI tools, such as vrpn_print_devi
 
 We have included several aliases in the scripts folder of the repository. Using these to startup all the tools used helps to both prevent and catch all the various problems that could be caused by not running them appropriately. 
 
-### Camera and SLAM ###
+### Camera Calibration for LSD-SLAM ###
 
 To use LSD-SLAM you need to first calibrate your camera. [Here](http://wiki.ros.org/camera_calibration/Tutorials/MonocularCalibration) is how you do so using ROS. Follow the instructions in the tutorial to convert the result into a yaml file. Place the resulting yaml file in *~/.ros/camera_info/ardrone_front.yaml*. Then follow the instructions under *Calibration File for OpenCV camera model* in the LSD-SLAM [tutorial](https://github.com/tum-vision/lsd_slam). In following this, you may wonder what the *fx fy cx cy* are. These are just the coefficients in the projection matrix displayed [here](http://docs.opencv.org/2.4/doc/tutorials/calib3d/camera_calibration/camera_calibration.html), and can be gotten from the last line of the yaml file we created earlier. 
