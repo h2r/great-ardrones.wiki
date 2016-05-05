@@ -115,7 +115,7 @@ Motive is the software that works with the Optitrack system. It only runs on Win
 
 ![alt text][Motive Optitrack]
 
-[Optitrack]: https://github.com/h2r/great-ardrones/blob/master/markdown/motive.jpg "Motive Optitrack"
+[Optitrack]: https://github.com/h2r/great-ardrones/blob/master/markdown/Motive.jpg "Motive Optitrack"
 
 ### Connection Issues with vrpn_client_ros ###
 
