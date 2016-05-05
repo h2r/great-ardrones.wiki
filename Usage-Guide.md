@@ -3,9 +3,13 @@ Introduction
 
 We got a Parrot AR-Drone 2.0 Elite quadcopter to fly in a motion capture rig while being controlled through a command line interface. We ran PTAM and LSD-SLAM on the video captured by the drone to simultaneously locate it and map its environment. Below are the tools we used, descriptions of the issues we faced, and the solutions we found.
 
-![alt text][logo]
+![alt text][drone]
 
-[logo]: https://github.com/adam-p/markdown-here/raw/master/src/common/images/icon48.png "Logo Title Text 2"
+[drone]: https://github.com/h2r/great-ardrones/blob/master/markdown/motionCaptureRig.jpg "Drone and Textured Floor Pattern"
+
+![alt text][workspace]
+
+[workspace]: https://github.com/h2r/great-ardrones/blob/master/markdown/workspace.jpg "Workspace"
 
 SLAM 
 ====
