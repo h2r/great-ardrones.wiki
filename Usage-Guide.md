@@ -75,8 +75,7 @@ The benefit of connecting the Ar-Drone to wifi is that its own wifi is unprotect
 
 2. Install the compiler from [here](http://sourcery.mentor.com/public/gnu_toolchain/arm-none-linux-gnueabi/) that matches the drone's system libraries. 
 3. Run the script great-ardrones/scripts/ardrone_wpa_supplicant_make.sh in its own directory. 
-4. Copy the results to usr/bin onto the drone. We have stored the results for you [here](
-https://www.dropbox.com/sh/56qhxxrf7un0p2o/AACS40XGv4jxsDUIoyPajKqOa?dl=0). You can connect to the drone over telnet. 
+4. Copy the results to usr/bin onto the drone. We have stored the results for you [here](https://github.com/h2r/great-ardrones/tree/master/wifiExecutables). You can connect to the drone over telnet. 
 
 
 ### Streaming Optitrack Data ###
