@@ -1,7 +1,11 @@
-Description of Command Line Interface (CLI) to Ar-Drone
+Description of Command Line Interface to Ar-Drone
 =======================================================
 
-The CLI can be used to get the drone to takeoff, land and to set its velocity. In addition to this basic functionality, when we have optitrack data streaming, we can give the drone a goal and have the drone autonomously fly to it. One of the main limitations of the current system is that it requires the drone to be aligned with the optitrack axes. The drone's right is its positive y, and must be aligned with optitrack's positive z. The drone's forward is its positive x direction, and must be placed in line with the optitrack's negative x direction. The drone's upward is its positive z direction, which aligns with optitrack's positive y direction. Optitrack provides orientation data but it was not accurate enough to orient the drone with. 
+The [CLI](https://github.com/h2r/great-ardrones/blob/master/scripts/ardronecli.py) can be used to get the drone to takeoff, land and to set its velocity. In addition to this basic functionality, when we have optitrack data streaming, we can give the drone a goal and have the drone autonomously fly to it. One of the main limitations of the current system is that it requires the drone to be aligned with the optitrack axes. The drone's right is its positive y, and must be aligned with optitrack's positive z. The drone's forward is its positive x direction, and must be placed in line with the optitrack's negative x direction. The drone's upward is its positive z direction, which aligns with optitrack's positive y direction. Optitrack provides orientation data but it was not accurate enough to orient the drone with. 
+
+### Adding new commands to the CLI ###
+
+The command name and command line arguments are added to [ardronecommands.py](https://github.com/h2r/great-ardrones/blob/master/scripts/ardronecommands.py). The function calls a function that must be defined in [ardrone.py](https://github.com/h2r/great-ardrones/blob/master/scripts/ardrone.py) where the desired logic resides.
 
 Setup
 =====
